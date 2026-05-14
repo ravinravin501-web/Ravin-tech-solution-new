@@ -39,9 +39,11 @@ export function ThreeScene() {
         <AmbientParticles />
         <Airings />
         <FloatingCubes count={8} />
-        
-        <Environment preset="city" />
 
+        {/* Local lighting to replace external environment for robustness */}
+        <pointLight position={[5, 10, 5]} intensity={1.5} color="#00f2ff" />
+        <pointLight position={[-5, -5, -5]} intensity={0.5} color="#ff00ff" />
+        
         {/* Post-processing: Bloom is critical for the neon glow */}
         <EffectComposer>
           <Bloom 
